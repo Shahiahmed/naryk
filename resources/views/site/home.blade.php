@@ -3,7 +3,10 @@
 @push('head')
 <style>
     .editors-choice {
-        margin-bottom: 20px;
+        margin-bottom: 16px;
+    }
+    .feed-block--phone .editors-choice {
+        margin-bottom: 0 !important;
     }
     .editors-choice__title {
         font-size: 13px;
@@ -39,6 +42,8 @@
         row-gap: 2px !important;
         font-size: 12px !important;
         max-width: 100% !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
     }
     .editors-choice [class*="meta"] > *,
     .editors-choice .meta > *,
