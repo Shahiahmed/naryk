@@ -14,27 +14,37 @@
         margin: 0 0 10px;
     }
     .editors-choice .card {
-        margin-bottom: 0;
+        margin-bottom: 0 !important;
         overflow: hidden;
     }
     .editors-choice .card__body {
-        padding: 12px 14px;
+        padding: 12px 14px !important;
     }
     .editors-choice .card__title {
-        font-size: 15.5px;
-        line-height: 1.3;
+        font-size: 15.5px !important;
+        line-height: 1.3 !important;
     }
     .editors-choice .card__lead {
-        font-size: 13.5px;
-        line-height: 1.45;
+        font-size: 13.5px !important;
+        line-height: 1.45 !important;
     }
-    .editors-choice .card__meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        column-gap: 8px;
-        row-gap: 2px;
-        font-size: 12px;
+    .editors-choice [class*="meta"],
+    .editors-choice .meta,
+    .editors-choice [class*="foot"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        white-space: normal !important;
+        column-gap: 8px !important;
+        row-gap: 2px !important;
+        font-size: 12px !important;
+        max-width: 100% !important;
+    }
+    .editors-choice [class*="meta"] > *,
+    .editors-choice .meta > *,
+    .editors-choice [class*="foot"] > * {
+        white-space: normal !important;
+        overflow: visible !important;
     }
 </style>
 @endpush
