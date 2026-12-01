@@ -3,7 +3,7 @@
 @push('head')
 <style>
     .editors-choice {
-        margin-bottom: 16px;
+        margin-bottom: 18px;
     }
     .feed-block--phone .editors-choice {
         margin-bottom: 0 !important;
@@ -18,10 +18,11 @@
     }
     .editors-choice .card {
         margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
         overflow: hidden;
     }
     .editors-choice .card__body {
-        padding: 12px 14px !important;
+        padding: 10px 0 0 !important;
     }
     .editors-choice .card__title {
         font-size: 15.5px !important;
