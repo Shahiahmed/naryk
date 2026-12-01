@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AdPlacement;
 use App\Models\Post;
+use App\Models\Setting;
 use App\Support\Quotes;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
@@ -24,6 +25,7 @@ class HomeController extends Controller
              * still takes five — feed-slice trims it.
              */
             'specialProjects' => $this->column(config('naryk.columns.special_projects')),
+            'editorsChoice' => $this->editorsChoice(),
             'expertOpinions' => $this->column(config('naryk.columns.expert_opinions'), 9),
             'feedBanner' => AdPlacement::bannerFor(config('naryk.placements.feed')),
             'bannerAfter' => config('naryk.feed.banner_after'),
@@ -54,5 +56,33 @@ class HomeController extends Controller
             ->with('categories.term')
             ->limit($limit)
             ->get();
+    }
+
+    protected function editorsChoice(): ?Post
+    {
+        $settings = Setting::tree()['editors_choice'] ?? [];
+
+        if (($settings['enabled'] ?? 'y') === 'n') {
+            return null;
+        }
+
+        $postId = $settings['post_id'] ?? null;
+
+        if (filled($postId)) {
+            $selected = Post::query()
+                ->published()
+                ->with('categories.term')
+                ->find($postId);
+
+            if ($selected !== null) {
+                return $selected;
+            }
+        }
+
+        return Post::query()
+            ->published()
+            ->where('post_name', 'urpaq-kapitaly-balanyzga-muraga-investiciialyq-portfel-qaldyrynyz')
+            ->with('categories.term')
+            ->first();
     }
 }

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Post;
 use App\Models\Setting;
 use BackedEnum;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -45,7 +47,13 @@ class ManageSettings extends Page
 
     public function mount(): void
     {
-        $this->form->fill(Setting::tree());
+        $tree = Setting::tree();
+
+        if (! isset($tree['editors_choice']['enabled'])) {
+            $tree['editors_choice']['enabled'] = 'y';
+        }
+
+        $this->form->fill($tree);
     }
 
     public function save(): void
@@ -65,6 +73,7 @@ class ManageSettings extends Page
                     self::contactTab(),
                     self::propertiesTab(),
                     self::sponsorTab(),
+                    self::editorsChoiceTab(),
                     self::configTab(),
                     self::permalinksTab(),
                 ]),
@@ -144,6 +153,36 @@ class ManageSettings extends Page
                     ->label('Подпись')
                     ->helperText('Для alt и подсказки при наведении.')
                     ->columnSpanFull(),
+            ]);
+    }
+
+    protected static function editorsChoiceTab(): Tab
+    {
+        return Tab::make('Редакция таңдауы')
+            ->schema([
+                self::yesNoToggle('editors_choice.enabled', 'Показывать блок на главной'),
+
+                Select::make('editors_choice.post_id')
+                    ->label('Закреплённый материал')
+                    ->searchable()
+                    ->options(fn (): array => Post::query()
+                        ->published()
+                        ->newest()
+                        ->limit(40)
+                        ->pluck('post_title', 'id')
+                        ->all())
+                    ->getSearchResultsUsing(fn (string $search): array => Post::query()
+                        ->published()
+                        ->where('post_title', 'like', '%'.$search.'%')
+                        ->newest()
+                        ->limit(30)
+                        ->pluck('post_title', 'id')
+                        ->all())
+                    ->getOptionLabelUsing(fn (mixed $value): ?string => $value
+                        ? Post::query()->whereKey($value)->value('post_title')
+                        : null)
+                    ->placeholder('По умолчанию: «Ұрпақ капиталы»')
+                    ->helperText('Выводится одним материалом в правой колонке над блоком «Мамандар пікірі».'),
             ]);
     }
 
