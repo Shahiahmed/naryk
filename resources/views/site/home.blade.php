@@ -15,14 +15,26 @@
     }
     .editors-choice .card {
         margin-bottom: 0;
+        overflow: hidden;
+    }
+    .editors-choice .card__body {
+        padding: 12px 14px;
     }
     .editors-choice .card__title {
-        font-size: 16px;
+        font-size: 15.5px;
         line-height: 1.3;
     }
     .editors-choice .card__lead {
         font-size: 13.5px;
         line-height: 1.45;
+    }
+    .editors-choice .card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 2px;
+        font-size: 12px;
     }
 </style>
 @endpush
