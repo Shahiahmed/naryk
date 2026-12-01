@@ -4,9 +4,13 @@
 <style>
     .editors-choice {
         margin-bottom: 18px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--hairline, #d8d7cf);
     }
     .feed-block--phone .editors-choice {
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
     }
     .editors-choice__title {
         font-size: 13px;
@@ -16,41 +20,64 @@
         color: var(--green-logo, #425e40);
         margin: 0 0 10px;
     }
-    .editors-choice .card {
-        margin-bottom: 0 !important;
-        padding-bottom: 0 !important;
+    .ec-card {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+    }
+    .ec-card__link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        margin: 0;
+        padding: 0;
+    }
+    .ec-card__media {
+        width: 100%;
+        border-radius: 10px;
         overflow: hidden;
+        margin: 0 0 10px;
     }
-    .editors-choice .card__body {
-        padding: 10px 0 0 !important;
+    .ec-card__media img {
+        width: 100%;
+        height: auto;
+        display: block;
     }
-    .editors-choice .card__title {
-        font-size: 15.5px !important;
-        line-height: 1.3 !important;
+    .ec-card__title {
+        margin: 0 0 6px;
+        padding: 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink, #16181d);
     }
-    .editors-choice .card__lead {
-        font-size: 13.5px !important;
-        line-height: 1.45 !important;
+    .ec-card__link:hover .ec-card__title {
+        color: var(--green-dark, #2f553c);
     }
-    .editors-choice [class*="meta"],
-    .editors-choice .meta,
-    .editors-choice [class*="foot"] {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        white-space: normal !important;
-        column-gap: 8px !important;
-        row-gap: 2px !important;
-        font-size: 12px !important;
-        max-width: 100% !important;
-        margin-bottom: 0 !important;
-        padding-bottom: 0 !important;
+    .ec-card__lead {
+        margin: 0 0 8px;
+        padding: 0;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--ink-muted, #5f6672);
     }
-    .editors-choice [class*="meta"] > *,
-    .editors-choice .meta > *,
-    .editors-choice [class*="foot"] > * {
-        white-space: normal !important;
-        overflow: visible !important;
+    .ec-card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 2px;
+        margin: 0;
+        padding: 0;
+        font-size: 12.5px;
+        line-height: 1.3;
+    }
+    .ec-card__cat {
+        font-weight: 600;
+        color: var(--green-accent, #00a658);
+    }
+    .ec-card__date {
+        color: var(--ink-muted, #5f6672);
     }
 </style>
 @endpush
@@ -97,7 +124,7 @@
             @if ($editorsChoice)
                 <div class="editors-choice">
                     <div class="editors-choice__title">Редакция таңдауы</div>
-                    @include('site.partials.card', ['post' => $editorsChoice])
+                    @include('site.partials.editors-choice-card', ['post' => $editorsChoice])
                 </div>
             @endif
 

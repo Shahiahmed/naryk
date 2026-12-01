@@ -29,7 +29,7 @@
             <div class="feed-block feed-block--phone">
                 <div class="editors-choice">
                     <div class="editors-choice__title">Редакция таңдауы</div>
-                    @include('site.partials.card', ['post' => $editorsChoice])
+                    @include('site.partials.editors-choice-card', ['post' => $editorsChoice])
                 </div>
             </div>
         @endif
