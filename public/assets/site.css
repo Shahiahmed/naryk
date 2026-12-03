@@ -1644,7 +1644,7 @@ a:hover {
      * match now.
      */
     .ticker {
-        margin-top: 18px;
+        margin-top: var(--space-3);
     }
 
     /* One column: the sticky rail and the latest list drop out of the grid. */
