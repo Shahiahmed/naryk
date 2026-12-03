@@ -1532,7 +1532,7 @@ a:hover {
 
     .site-header__logo img {
         width: auto;
-        max-width: 100%;
+        max-width: min(100%, calc(100vw - 4 * var(--space-4) - 8.5rem));
         max-height: 34px;
     }
 
