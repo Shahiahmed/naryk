@@ -1600,6 +1600,7 @@ a:hover {
     .burger {
         height: 36px;
         padding: var(--space-2);
+        margin-right: calc(-1 * var(--space-2));
     }
 
     .burger[aria-expanded='true'] .burger__bar:nth-child(1) {
