@@ -169,7 +169,7 @@
             </div>
           </div>
         </section>
-                <a href="https://fbroker.kz/kk" target="_blank" rel="noopener noreferrer" class="uk-btn uk-cta-btn"><span>Шот ашу</span></a>
+                <a href="{{ route('link.fbroker') }}" target="_blank" rel="noopener noreferrer" class="uk-btn uk-cta-btn"><span>Шот ашу</span></a>
         <div class="uk-disclaimer">
           <span class="uk-disclaimer-icon" aria-hidden="true">i</span>
           <span>Бұл есеп тарихи деректерге негізделген және болашақтағы нақты табыстылыққа кепілдік бермейді. Нарық жағдайына байланысты инвестицияның құны өзгеруі мүмкін.</span>
