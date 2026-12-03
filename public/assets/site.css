@@ -1492,28 +1492,27 @@ a:hover {
      * and it scales down into the space those tracks leave.
      */
     .site-header__inner {
-        display: grid;
-        /* Equal side tracks: the wordmark lands on the centre of the screen,
-           not in the gap between a wide Freedom lockup and a narrow burger. */
-        grid-template-columns: minmax(4.25rem, 1fr) minmax(0, auto) minmax(4.25rem, 1fr);
+        display: flex;
         align-items: center;
+        justify-content: space-between;
         min-height: 0;
         padding-top: var(--space-2);
         padding-bottom: var(--space-2);
-        gap: var(--space-4);
+        gap: var(--space-3);
     }
 
     .site-header__left {
-        justify-self: start;
+        flex: 0 0 auto;
         min-width: 0;
     }
 
     .site-header__logo {
-        justify-self: center;
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         min-width: 0;
-        /* Room for the two side tracks, the gaps and the shell padding,
-           so the words cannot cover the Freedom lockup. */
-        max-width: calc(100vw - 4 * var(--space-4) - 8.5rem);
+        max-width: none;
     }
 
     .sponsor--compact {
